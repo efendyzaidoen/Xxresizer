@@ -6,13 +6,16 @@
 <title>Xxresizer - Gratis, Cepat, Aman, Offline</title>
 <meta name="theme-color" content="#dc2626">
 <meta name="description" content="Perkecil PDF, gabung PDF, compress foto, pas foto. Gratis, cepat, aman, offline.">
-<link rel="manifest" href="/Xxresizer/manifest.json">
+<link rel="manifest" href="/compress-pdf/manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Xxresizer">
-<link rel="apple-touch-icon" href="/Xxresizer/icon-192.png">
-<script src="/Xxresizer/lib/pdf.min.js"></script>
-<script src="/Xxresizer/lib/pdf-lib.min.js"></script>
+<link rel="apple-touch-icon" href="/compress-pdf/logo-192.png">
+
+<!-- LIBRARY LOKAL (WAJIB OFFLINE) -->
+<script src="/compress-pdf/lib/pdf.min.js"></script>
+<script src="/compress-pdf/lib/pdf-lib.min.js"></script>
+
 <style>
 *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
 :root{
@@ -29,9 +32,11 @@
 }
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);transition:background .3s,color .3s;padding-bottom:70px}
-header{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:24px 16px;text-align:center;position:sticky;top:0;z-index:20;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+header{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:24px 16px;text-align:center;position:sticky;top:0;z-index:20;box-shadow:0 4px 12px rgba(0,0,0,.15);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.header-top{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.header-logo{width:48px;height:48px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.2);background:#fff;object-fit:cover}
 header h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.5px}
-header p{margin:6px 0 0;font-size:13px;opacity:.92}
+header p{margin:0;font-size:13px;opacity:.92}
 nav{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;background:var(--card);box-shadow:var(--shadow);position:sticky;top:0;z-index:19;white-space:nowrap;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
 nav button{border:1px solid var(--softborder);background:var(--soft);color:var(--text);padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer;flex-shrink:0;font-size:14px;display:flex;align-items:center;gap:6px;transition:all .2s}
@@ -87,7 +92,11 @@ img.previewFoto{width:100%;max-width:320px;border-radius:12px;border:1px solid v
 </head>
 <body>
 <header>
-  <h1>Xxresizer</h1>
+  <div class="header-top">
+    <!-- LOGO XXRESIZER -->
+    <img src="/compress-pdf/logo-192.png" alt="Xxresizer Logo" class="header-logo">
+    <h1>Xxresizer</h1>
+  </div>
   <p>Perkecil PDF & Foto • Pas Foto • Gratis • Offline</p>
 </header>
 
@@ -260,13 +269,13 @@ img.previewFoto{width:100%;max-width:320px;border-radius:12px;border:1px solid v
 <b>Q: Kok di iPhone gak bisa download?</b><br>A: Pencet tombol BAGIKAN, terus pilih Save to Files / Simpan ke File.<br><br>
 <b>Q: Bisa gabung PDF?</b><br>A: Bisa, pencet menu Gabung PDF di atas.<br><br>
 <b>Q: Bisa dipakai offline?</b><br>A: Bisa! Setelah dibuka pertama kali, aplikasi bisa jalan tanpa internet.<br><br>
-<b>Q: Kebijakan privasi di mana?</b><br>A: <a href="/Xxresizer/privacy.html">Baca di sini</a>.
+<b>Q: Kebijakan privasi di mana?</b><br>A: <a href="/compress-pdf/privacy.html">Baca di sini</a>.
 </div></div>
 </div>
 
 </div>
 
-<footer>© <span id="tahunCopy">2026</span> <b>Xxresizer</b> • All Rights Reserved<br>Dibuat oleh <a href="https://wa.me/6281908830799" target="_blank">Edho Tensei</a><br><span style="font-size:11px">Dilarang mengcopy / menjual ulang tanpa izin • File diproses 100% di HP kamu, tidak diupload ke server</span><br><span style="font-size:11px;margin-top:6px;display:inline-block"><a href="/Xxresizer/privacy.html">Kebijakan Privasi</a></span></footer>
+<footer>© <span id="tahunCopy">2026</span> <b>Xxresizer</b> • All Rights Reserved<br>Dibuat oleh <a href="https://wa.me/6281908830799" target="_blank">Edho Tensei</a><br><span style="font-size:11px">Dilarang mengcopy / menjual ulang tanpa izin • File diproses 100% di HP kamu, tidak diupload ke server</span><br><span style="font-size:11px;margin-top:6px;display:inline-block"><a href="/compress-pdf/privacy.html">Kebijakan Privasi</a></span></footer>
 
 <!-- BOTTOM BAR (Mobile) -->
 <div class="bottombar">
@@ -284,7 +293,7 @@ document.getElementById('tahunCopy').innerText = new Date().getFullYear();
 // ===== SERVICE WORKER =====
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/Xxresizer/sw.js')
+    navigator.serviceWorker.register('/compress-pdf/sw.js')
       .then(reg => console.log('SW registered:', reg.scope))
       .catch(err => console.log('SW failed:', err));
   });
@@ -294,7 +303,7 @@ if ('serviceWorker' in navigator) {
 if (typeof pdfjsLib === 'undefined') {
   console.warn('pdf.js tidak termuat. Compress PDF tidak akan berfungsi offline.');
 } else {
-  pdfjsLib.GlobalWorkerOptions.workerSrc = '/Xxresizer/lib/pdf.worker.min.js';
+  pdfjsLib.GlobalWorkerOptions.workerSrc = '/compress-pdf/lib/pdf.worker.min.js';
 }
 
 // ===== TAB SWITCH =====
