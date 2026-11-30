@@ -2,8 +2,8 @@
   "name": "Xxresizer - Compress PDF & Foto",
   "short_name": "Xxresizer",
   "description": "Perkecil PDF, gabung PDF, compress foto, pas foto. Gratis, cepat, aman, offline.",
-  "start_url": "/Xxresizer/",
-  "scope": "/Xxresizer/",
+  "start_url": "/compress-pdf/",
+  "scope": "/compress-pdf/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0f172a",
@@ -11,9 +11,9 @@
   "lang": "id",
   "categories": ["utilities", "productivity"],
   "icons": [
-    { "src": "/Xxresizer/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/Xxresizer/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/Xxresizer/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "/Xxresizer/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/compress-pdf/logo-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/compress-pdf/logo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/compress-pdf/logo-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/compress-pdf/logo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
