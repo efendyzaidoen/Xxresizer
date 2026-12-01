@@ -10,7 +10,7 @@
 *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
 :root{--bg:#fef2f2;--card:#fff;--text:#111;--muted:#666;--border:#eee;--accent:#dc2626}
 @media(prefers-color-scheme:dark){:root{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--border:#334155;--accent:#ef4444}}
-body{margin:0;background:var(--bg);color:var(--text);line-height:1.7}
+body{margin:0;background:var(--bg);color:var(--text);line-height:1.7;transition:background .3s,color .3s}
 header{background:var(--accent);color:#fff;padding:20px 16px;text-align:center}
 header h1{margin:0;font-size:22px}
 .wrap{max-width:720px;margin:auto;padding:20px 16px 40px}
@@ -19,6 +19,8 @@ h2{color:var(--accent);font-size:18px;margin:0 0 8px}
 p,li{color:var(--text);font-size:15px}
 a{color:var(--accent);font-weight:700;text-decoration:none}
 footer{text-align:center;padding:20px;font-size:13px;color:var(--muted)}
+.btn-kembali{display:inline-block;background:var(--accent);color:#fff;padding:10px 20px;border-radius:999px;font-weight:700;margin-top:10px}
+.btn-kembali:hover{opacity:0.9}
 </style>
 </head>
 <body>
@@ -58,6 +60,8 @@ footer{text-align:center;padding:20px;font-size:13px;color:var(--muted)}
     <p style="margin:0">© 2026 <b>Xxresizer</b> • Dibuat oleh <b>Edho Tensei</b></p>
   </div>
 </div>
-<footer><a href="/Xxresizer/">← Kembali ke Aplikasi</a></footer>
+<footer>
+  <a href="/Xxresizer/" class="btn-kembali">← Kembali ke Aplikasi</a>
+</footer>
 </body>
 </html>
